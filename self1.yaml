@@ -1,0 +1,9 @@
+- name: self test playbook
+  hosts: all
+  vars:
+    lo: "Hello Tarun!"
+  tasks:
+    - name: test task
+      ansible.builtin.debug:
+        var: lo 
+  

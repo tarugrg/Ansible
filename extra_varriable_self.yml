@@ -1,0 +1,12 @@
+---
+- name: Extra varriable by tarun on CLI
+  hosts: all
+  vars:
+   tata: tarun
+  tasks:
+    - name: please see the varriable below
+      ansible.builtin.debug:
+          msg: "My name is {{ tata }}"
+
+
+## ansible-playbook -i inventory --extra-vars="tata=Nisha" extra_varriable_self.yml

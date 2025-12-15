@@ -1,0 +1,27 @@
+---
+- name: extra line varriable self
+  hosts: all
+  vars:
+    varriableA: |-
+      Hello !!
+      My name is Tarun Garg
+      I am 31 years old.
+      working in a CapG
+    varriableB: >-
+      Hello !!
+      This side Ansible self
+      please do this course asap..!!
+  tasks:
+     - name: Printing the extra varriable
+       ansible.builtin.debug:
+         msg: "{{ varriableA.split ('\n') }}"
+
+     - name: Printing the extra varriable
+       ansible.builtin.debug:
+         msg: "my varriable is {{ varriableB }}"
+
+     - name: Printing the extra varriable
+       ansible.builtin.debug:
+         var: varriableB
+
+     

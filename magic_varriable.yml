@@ -1,0 +1,20 @@
+---
+- name: Ansible inbuilt magic varriable 
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: print ansible inbuilt magic varriable
+      ansible.builtin.debug:
+        var: "{{ item }}"
+      loop:
+        - playbook_dir
+        - ansible_config_file
+        - inventory_hostname
+        - inventory_dir
+        - inventory_file
+        - ansible_check_mode
+        - ansible_diff_mode
+        - ansible_forks
+        - ansible_verbosity
+        - ansible_play_hosts
+        - ansible_version

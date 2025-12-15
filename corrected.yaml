@@ -1,0 +1,12 @@
+- name: Pause self 
+  hosts: all
+  vars:
+    wait_seconds: 5
+  tasks:
+    - name: Please wait {{ wait_seconds | int }} seconds
+      ansible.builtin.pause:
+        seconds: "{{ wait_seconds | int }}"
+
+    - name: Pause self message
+      ansible.builtin.debug:
+        msg: "THE END !!!"

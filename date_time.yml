@@ -1,0 +1,11 @@
+---
+- name: Date & time demo
+  hosts: all
+  tasks:
+    - name: print Date & time
+      ansible.builtin.debug:
+        var: "ansible_date_time"
+
+    - name: print Date & time with filter
+      ansible.builtin.debug:
+        msg: "{{ ansible_date_time.iso8601 }}"

@@ -1,0 +1,28 @@
+---
+- name: Demo for dry run and diff 
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+    - name: test for diff and check module
+      ansible.builtin.lineinfile:
+        dest: '/Users/amitgarg/Downloads/tarun_file'
+        regexp: '^testfile'
+        line: 'testfile Hahahahahah'
+        state: present
+      notify: restart ssh service on macOS
+
+  handlers:
+    ##- name: restart service
+      #ansible.builtin.service:
+        #name: ssh
+        #state: restarted 
+
+    - name: restart ssh service on macOS
+      ansible.builtin.shell: |
+        sudo launchctl unload -w /System/Library/LaunchDaemons/ssh.plist
+        sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
+
+  
+
+        

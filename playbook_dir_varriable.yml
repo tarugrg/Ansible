@@ -1,0 +1,8 @@
+---
+- name: print ansible plabook directory full path
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: print ansible plabook directory full path
+      ansible.builtin.debug:
+        var: 'playbook_dir'

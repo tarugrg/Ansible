@@ -1,0 +1,20 @@
+---
+- name: Command & Shell module
+  hosts: all
+  tasks:
+    - name: Command module
+      ansible.builtin.command: "uptime"
+      register: output
+
+    - name: print command output
+      ansible.builtin.debug:
+        var: output.stdout_lines
+
+    - name: shell module
+      ansible.builtin.shell: "ls -l"
+      register: output
+
+    - name: print shell output
+      ansible.builtin.debug:
+        var: output.stdout_lines
+         

@@ -1,0 +1,12 @@
+---
+- name: Selectattr demo
+  hosts: all
+  gather_facts: true
+  tasks:
+    - name: print values of the gather_facts
+      ansible.builtin.debug:
+        var: "ansible_facts.en0"
+
+    - name: filter values
+      ansible.builtin.debug:
+        msg: "{{ (ansible_facts.en0 | dict2items | selectattr('value','match','active' ) | list ) }}"

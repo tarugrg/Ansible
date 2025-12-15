@@ -1,0 +1,19 @@
+---
+- name: Immediate Handler execution script
+  hosts: all
+  tasks:
+    - name: Command execution and Notify
+      ansible.builtin.command: "uptime"
+      notify: handlers
+
+    - name: execute handler 1st then rendom message  ## This code of portion will execute handler 1st and then rendom message 
+      ansible.builtin.meta: "flush_handlers"
+
+    - name: rendom message
+      ansible.builtin.debug:
+        msg: This is a rendom message
+
+  handlers:
+    - name: handlers
+      ansible.builtin.debug:
+        msg: This is a success, Tarun !!
